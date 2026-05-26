@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 220" role="img" aria-label="X OTC Top List Bot animated banner for @play_wallst">
+  <defs>
+    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a0e17"/>
+      <stop offset="50%" stop-color="#111827"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#22c55e">
+        <animate attributeName="stop-color" values="#22c55e;#10b981;#34d399;#22c55e" dur="4s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#3b82f6">
+        <animate attributeName="stop-color" values="#3b82f6;#6366f1;#8b5cf6;#3b82f6" dur="4s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+    <linearGradient id="barGrad" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0%" stop-color="#22c55e" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#22c55e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="2" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="820" height="220" rx="16" fill="url(#bg)"/>
+  <rect x="1" y="1" width="818" height="218" rx="15" fill="none" stroke="url(#accent)" stroke-width="1.5" opacity="0.6"/>
+
+  <!-- Grid lines -->
+  <g stroke="#1f2937" stroke-width="1" opacity="0.8">
+    <line x1="40" y1="170" x2="780" y2="170"/>
+    <line x1="40" y1="140" x2="780" y2="140"/>
+    <line x1="40" y1="110" x2="780" y2="110"/>
+    <line x1="40" y1="80" x2="780" y2="80"/>
+  </g>
+
+  <!-- Animated chart bars -->
+  <g fill="url(#barGrad)" filter="url(#glow)">
+    <rect x="520" y="120" width="28" height="50" rx="4">
+      <animate attributeName="height" values="50;70;45;60;50" dur="3s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="120;100;125;110;120" dur="3s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="560" y="95" width="28" height="75" rx="4">
+      <animate attributeName="height" values="75;55;80;65;75" dur="3.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="95;115;90;105;95" dur="3.5s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="600" y="105" width="28" height="65" rx="4">
+      <animate attributeName="height" values="65;85;60;75;65" dur="2.8s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="105;85;110;95;105" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="640" y="88" width="28" height="82" rx="4">
+      <animate attributeName="height" values="82;62;90;72;82" dur="3.2s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="88;108;80;98;88" dur="3.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="680" y="75" width="28" height="95" rx="4">
+      <animate attributeName="height" values="95;75;100;85;95" dur="2.5s" repeatCount="indefinite"/>
+      <animate attributeName="y" values="75;95;70;85;75" dur="2.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Trend line -->
+  <polyline points="500,150 540,130 580,135 620,105 660,95 700,70" fill="none" stroke="#34d399" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" opacity="0.9">
+    <animate attributeName="stroke-dashoffset" from="200" to="0" dur="2s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0.5;1;0.5" dur="2s" repeatCount="indefinite"/>
+  </polyline>
+
+  <!-- Scrolling ticker tape -->
+  <clipPath id="tickerClip">
+    <rect x="40" y="178" width="740" height="24" rx="4"/>
+  </clipPath>
+  <g clip-path="url(#tickerClip)">
+    <text y="196" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13" fill="#94a3b8">
+      <tspan>
+        <animate attributeName="x" from="820" to="-900" dur="18s" repeatCount="indefinite"/>
+        $AABB +0.03% · VOL 13.3M   ◆   $HYSR +0.04% · VOL 12.2M   ◆   $ZNOG +0.02% · VOL 8.4M   ◆   $SGMO +0.12% · VOL 3.3M   ◆   @play_wallst   ◆   $AABB +0.03% · VOL 13.3M
+      </tspan>
+    </text>
+  </g>
+
+  <!-- Title -->
+  <text x="48" y="68" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="34" font-weight="700" fill="url(#accent)">
+    X OTC Top List Bot
+    <animate attributeName="opacity" values="1;0.85;1" dur="3s" repeatCount="indefinite"/>
+  </text>
+  <text x="50" y="98" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="16" fill="#e5e7eb">
+    @play_wallst
+  </text>
+  <text x="50" y="118" font-family="system-ui, -apple-system, Segoe UI, sans-serif" font-size="14" fill="#9ca3af">
+    Automated OTC top-5 lists on X · OPEN &amp; CLOSE
+  </text>
+
+  <!-- Pulse dot (live indicator) -->
+  <circle cx="50" cy="136" r="5" fill="#22c55e">
+    <animate attributeName="r" values="5;7;5" dur="1.5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="1;0.4;1" dur="1.5s" repeatCount="indefinite"/>
+  </circle>
+  <text x="64" y="140" font-family="system-ui, sans-serif" font-size="13" fill="#6ee7b7">LIVE SCHEDULER</text>
+
+  <!-- Schedule pills -->
+  <g font-family="system-ui, sans-serif" font-size="12" fill="#e5e7eb">
+    <rect x="48" y="152" width="118" height="22" rx="11" fill="#1f2937" stroke="#374151"/>
+    <text x="62" y="167">10:30 AM OPEN</text>
+    <rect x="174" y="152" width="118" height="22" rx="11" fill="#1f2937" stroke="#374151"/>
+    <text x="188" y="167">4:00 PM CLOSE</text>
+    <rect x="300" y="152" width="88" height="22" rx="11" fill="#1f2937" stroke="#374151"/>
+    <text x="314" y="167">Weekly</text>
+  </g>
+</svg>

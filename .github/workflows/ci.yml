@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+    branches: [main, master]
+
+jobs:
+  compile:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Install dependencies
+        run: pip install -r requirements-dev.txt
+
+      - name: Syntax check
+        run: python -m py_compile config.py runtime.py cli.py market_calendar.py tweets.py tweet_log.py db.py bootstrap.py main.py x_api.py data_grabber.py logger.py
+
+      - name: Run tests
+        run: pytest tests/ -q
+
+      - name: Ensure secrets are not tracked
+        run: |
+          forbidden=$(
+            git ls-files \
+              '_DATA/.env' '_DATA/keys.py' '_DATA/*.db' \
+              '_logs/*.log' '_logs/*.json' '_DATA/Stock_Screener.csv' 2>/dev/null || true
+          )
+          if [ -n "$forbidden" ]; then
+            echo "Forbidden tracked files detected:"
+            echo "$forbidden"
+            exit 1
+          fi
